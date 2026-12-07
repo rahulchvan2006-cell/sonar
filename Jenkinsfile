@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -57,7 +58,5 @@ pipeline {
         failure {
             echo 'Pipeline execution failed!'
         }
-    }
-}
     }
 }
