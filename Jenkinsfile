@@ -15,9 +15,6 @@ pipeline {
                     url: 'https://github.com/rahulchvan2006-cell/sonar.git'
             }
         }
-
-        
-
 stage('Build Application') {
     steps {
         bat '''
