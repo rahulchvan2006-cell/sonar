@@ -16,12 +16,19 @@ pipeline {
             }
         }
 
-        stage('Build Application') {
+        
+stage('Build Application') {
     steps {
-        bat '"C:/Maven/apache-maven-3.10.2/bin/mvn.cmd" clean package'
+        bat '''
+            set "JAVA_HOME=C:\\Program Files\\Java\\jdk-25.0.5.0.2"
+            set "PATH=%JAVA_HOME%\\bin;%PATH%"
+
+            "C:\\Maven\\apache-maven-3.10.2\\bin\\mvn.cmd" -version
+
+            "C:\\Maven\\apache-maven-3.10.2\\bin\\mvn.cmd" clean package
+        '''
     }
 }
-
         stage('Build Docker Image') {
             steps {
                 script {
