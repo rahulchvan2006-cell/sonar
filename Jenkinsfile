@@ -17,10 +17,10 @@ pipeline {
         }
 
         stage('Build Application') {
-            steps {
-                bat 'mvn clean package'
-            }
-        }
+    steps {
+        bat '"C:/Maven/apache-maven-3.10.2/bin/mvn.cmd" clean package'
+    }
+}
 
         stage('Build Docker Image') {
             steps {
